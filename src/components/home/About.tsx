@@ -38,9 +38,9 @@ export default function About({ content, title }: AboutProps) {
                             />
                         ),
                         blockquote: ({ children }) => (
-                            <blockquote className="border-l-4 border-accent/50 pl-4 italic my-4 text-neutral-600 dark:text-neutral-500">
+                            <div role="note" className="my-5 rounded-xl border border-accent/20 border-l-4 border-l-accent bg-accent/[0.08] px-4 py-3 text-neutral-700 sm:px-5">
                                 {children}
-                            </blockquote>
+                            </div>
                         ),
                         strong: ({ children }) => <strong className="font-semibold text-primary">{children}</strong>,
                         em: ({ children }) => <em className="italic text-neutral-600 dark:text-neutral-500">{children}</em>,
