@@ -1,3 +1,3 @@
-I love summer and all things interesting.
+I love the sea, Japanese mahjong, Digimon, and Persona 5.
 
-I enjoy Japanese mahjong and am a big fan of Digimon and Persona 5.
+And always, summer.
