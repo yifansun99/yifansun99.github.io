@@ -87,6 +87,21 @@ function buildLocaleBootstrapScript(config: ReturnType<typeof getRuntimeI18nConf
   `;
 }
 
+function buildProfilePhotoBootstrapScript(author: SiteConfig['author']): string {
+  const photoCount = author.photos?.length || (author.alternate_avatar ? 2 : 1);
+
+  // Runs in <head>, before any photo can paint or the React bundle can load.
+  return `(function(){
+    var root = document.documentElement;
+    var count = ${photoCount};
+    var start = Math.floor(Math.random() * count);
+    root.dataset.profilePhoto = String(start);
+    for (var i = 0; i < count; i++) {
+      root.style.setProperty('--profile-photo-' + i, i === start ? '1' : '0');
+    }
+  })();`;
+}
+
 function buildLocalizedConfigMaps(
   locales: string[]
 ): {
@@ -131,6 +146,11 @@ export default function RootLayout({
     <html lang={runtimeI18n.defaultLocale} className="light scroll-smooth" data-theme="light" suppressHydrationWarning>
       <head>
         <link rel="icon" href={config.site.favicon} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: buildProfilePhotoBootstrapScript(config.author),
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: buildLocaleBootstrapScript(runtimeI18n),

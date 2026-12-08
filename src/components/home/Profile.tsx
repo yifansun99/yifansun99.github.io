@@ -19,6 +19,11 @@ interface ProfileProps {
   researchInterests?: string[];
 }
 
+function getInitialPhotoIndex(photoCount: number): number {
+  const index = Number(document.documentElement.dataset.profilePhoto);
+  return Number.isInteger(index) && index >= 0 && index < photoCount ? index : 0;
+}
+
 export default function Profile({ author, social, researchInterests }: ProfileProps) {
   const messages = useMessages();
   const photos = author.photos?.length ? author.photos : [
@@ -29,12 +34,12 @@ export default function Profile({ author, social, researchInterests }: ProfilePr
       object_position: '50% 55%',
     }] : []),
   ];
-  const [currentPhoto, setCurrentPhoto] = useState(0);
+  const [currentPhoto, setCurrentPhoto] = useState<number | null>(null);
   const photoCount = photos.length;
 
   useEffect(() => {
-    // Pick a starting photo only in the browser, keeping static HTML hydration stable.
-    setCurrentPhoto(Math.floor(Math.random() * photoCount));
+    // Adopt the already-visible photo; never randomize again during hydration.
+    setCurrentPhoto((current) => current ?? getInitialPhotoIndex(photoCount));
   }, [photoCount]);
 
   const socialLinks = [
@@ -63,10 +68,10 @@ export default function Profile({ author, social, researchInterests }: ProfilePr
     >
       <button
         type="button"
-        onClick={() => setCurrentPhoto((current) => (current + 1) % photoCount)}
+        onClick={() => setCurrentPhoto((current) => ((current ?? getInitialPhotoIndex(photoCount)) + 1) % photoCount)}
         disabled={photoCount < 2}
         className="relative mx-auto mb-7 block aspect-[4/5] w-full max-w-[17rem] cursor-pointer overflow-hidden rounded-[1.15rem] border border-neutral-200 bg-neutral-100 shadow-[0_18px_55px_rgba(19,41,75,0.10)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-neutral-700"
-        aria-label={`Show next profile photo (${currentPhoto + 1} of ${photoCount})`}
+        aria-label={currentPhoto === null ? 'Show next profile photo' : `Show next profile photo (${currentPhoto + 1} of ${photoCount})`}
         title="Click to change photo"
       >
         {photos.map((photo, index) => (
@@ -78,9 +83,16 @@ export default function Profile({ author, social, researchInterests }: ProfilePr
             height={850}
             loading="eager"
             draggable={false}
-            aria-hidden={index !== currentPhoto}
-            style={{ objectPosition: photo.object_position || '50% 50%' }}
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 motion-reduce:transition-none ${index === currentPhoto ? 'opacity-100' : 'opacity-0'}`}
+            aria-hidden={index !== (currentPhoto ?? 0)}
+            style={{
+              objectPosition: photo.object_position || '50% 50%',
+              // The head script selects the first visible photo without waiting for React.
+              // Without JavaScript, the CSS fallback still displays the original photo.
+              opacity: currentPhoto === null
+                ? `var(--profile-photo-${index}, ${index === 0 ? 1 : 0})`
+                : (index === currentPhoto ? 1 : 0),
+            }}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 motion-reduce:transition-none"
           />
         ))}
       </button>
