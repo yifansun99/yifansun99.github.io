@@ -47,11 +47,11 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                 )}
             </div>
 
-            <div className={`grid ${config.layout === 'grid' ? 'sm:grid-cols-3' : ''} ${embedded ? "gap-4" : "gap-6"}`}>
+            <div className={`grid ${embedded ? "gap-4" : "gap-6"}`}>
                 {config.items.map((item, index) => (
                     <Fragment key={`${item.section || 'item'}-${item.title}-${index}`}>
                         {item.section && item.section !== config.items[index - 1]?.section && (
-                            <h2 className={`col-span-full ${index === 0 ? '' : 'mt-6'} font-serif text-2xl font-bold text-primary`}>
+                            <h2 className={`${index === 0 ? '' : 'mt-6'} font-serif text-2xl font-bold text-primary`}>
                                 {item.section}
                             </h2>
                         )}

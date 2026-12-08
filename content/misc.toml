@@ -1,16 +1,4 @@
-type = "card"
+type = "text"
 title = "Misc"
-description = "I like all things interesting, and I love summer."
-layout = "grid"
-
-[[items]]
-title = "Japanese Mahjong"
-content = "I enjoy playing riichi mahjong."
-
-[[items]]
-title = "Digimon"
-content = "I’m a big fan of Digimon."
-
-[[items]]
-title = "Persona 5"
-content = "I’m a big fan of Persona 5."
+source = "misc.md"
+layout = "letter"

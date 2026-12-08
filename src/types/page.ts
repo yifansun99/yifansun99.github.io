@@ -13,6 +13,7 @@ export interface PublicationPageConfig extends BasePageConfig {
 export interface TextPageConfig extends BasePageConfig {
     type: 'text';
     source: string;
+    layout?: 'default' | 'letter';
 }
 
 export interface CardItem {
@@ -28,6 +29,5 @@ export interface CardItem {
 
 export interface CardPageConfig extends BasePageConfig {
     type: 'card';
-    layout?: 'list' | 'grid';
     items: CardItem[];
 }
