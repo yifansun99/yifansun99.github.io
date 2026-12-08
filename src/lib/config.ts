@@ -16,6 +16,11 @@ export interface SiteConfig {
     institution: string;
     avatar: string;
     alternate_avatar?: string;
+    photos?: Array<{
+      src: string;
+      alt: string;
+      object_position?: string;
+    }>;
   };
   social: {
     email?: string;

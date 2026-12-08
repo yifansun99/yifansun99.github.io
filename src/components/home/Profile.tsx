@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import {
@@ -21,7 +21,21 @@ interface ProfileProps {
 
 export default function Profile({ author, social, researchInterests }: ProfileProps) {
   const messages = useMessages();
-  const [showAlternatePhoto, setShowAlternatePhoto] = useState(false);
+  const photos = author.photos?.length ? author.photos : [
+    { src: author.avatar, alt: author.name, object_position: '50% 62%' },
+    ...(author.alternate_avatar ? [{
+      src: author.alternate_avatar,
+      alt: `${author.name} at sunset`,
+      object_position: '50% 55%',
+    }] : []),
+  ];
+  const [currentPhoto, setCurrentPhoto] = useState(0);
+  const photoCount = photos.length;
+
+  useEffect(() => {
+    // Pick a starting photo only in the browser, keeping static HTML hydration stable.
+    setCurrentPhoto(Math.floor(Math.random() * photoCount));
+  }, [photoCount]);
 
   const socialLinks = [
     ...(social.email ? [{
@@ -49,27 +63,26 @@ export default function Profile({ author, social, researchInterests }: ProfilePr
     >
       <button
         type="button"
-        onClick={() => author.alternate_avatar && setShowAlternatePhoto((current) => !current)}
-        className="relative mx-auto mb-7 block aspect-[4/5] w-full max-w-[17rem] overflow-hidden rounded-[1.15rem] border border-neutral-200 bg-neutral-100 shadow-[0_18px_55px_rgba(19,41,75,0.10)] dark:border-neutral-700"
-        aria-label={author.alternate_avatar ? 'Switch profile photo' : undefined}
+        onClick={() => setCurrentPhoto((current) => (current + 1) % photoCount)}
+        disabled={photoCount < 2}
+        className="relative mx-auto mb-7 block aspect-[4/5] w-full max-w-[17rem] cursor-pointer overflow-hidden rounded-[1.15rem] border border-neutral-200 bg-neutral-100 shadow-[0_18px_55px_rgba(19,41,75,0.10)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-neutral-700"
+        aria-label={`Show next profile photo (${currentPhoto + 1} of ${photoCount})`}
+        title="Click to change photo"
       >
-        <Image
-          src={author.avatar}
-          alt={author.name}
-          width={680}
-          height={850}
-          className={`absolute inset-0 h-full w-full object-cover object-[50%_62%] transition-opacity duration-500 ${showAlternatePhoto ? 'opacity-0' : 'opacity-100'}`}
-          priority
-        />
-        {author.alternate_avatar && (
+        {photos.map((photo, index) => (
           <Image
-            src={author.alternate_avatar}
-            alt={`${author.name} at sunset`}
+            key={photo.src}
+            src={photo.src}
+            alt={photo.alt}
             width={680}
             height={850}
-            className={`absolute inset-0 h-full w-full object-cover object-[50%_55%] transition-opacity duration-500 ${showAlternatePhoto ? 'opacity-100' : 'opacity-0'}`}
+            loading="eager"
+            draggable={false}
+            aria-hidden={index !== currentPhoto}
+            style={{ objectPosition: photo.object_position || '50% 50%' }}
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 motion-reduce:transition-none ${index === currentPhoto ? 'opacity-100' : 'opacity-0'}`}
           />
-        )}
+        ))}
       </button>
 
       <div className="text-center lg:text-left">

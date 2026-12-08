@@ -11,6 +11,26 @@ institution = "University of Illinois at Urbana-Champaign"
 avatar = "/images/profile/primary.jpg"
 alternate_avatar = "/images/profile/alternate.jpg"
 
+[[author.photos]]
+src = "/images/profile/primary.jpg"
+alt = "Yifan Sun by the ocean"
+object_position = "50% 62%"
+
+[[author.photos]]
+src = "/images/profile/alternate.jpg"
+alt = "Yifan Sun at sunset"
+object_position = "50% 55%"
+
+[[author.photos]]
+src = "/images/profile/autumn.webp"
+alt = "Yifan Sun under autumn leaves"
+object_position = "50% 50%"
+
+[[author.photos]]
+src = "/images/profile/tree.webp"
+alt = "Yifan Sun beside a giant tree"
+object_position = "50% 55%"
+
 [social]
 email = "yifan50@illinois.edu"
 google_scholar = "https://scholar.google.com/citations?user=S3Fwr_wAAAAJ&hl=en"
