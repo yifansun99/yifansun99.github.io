@@ -1,5 +1,9 @@
 [[news]]
 date = "2026-12"
+content = "Check out our [latest work](https://cross-position-transferability.github.io/) on understanding overfitting in repeated-data LLM pre-training!"
+
+[[news]]
+date = "2026-12"
 content = "I’ll be co-organizing the **ICLR 2027** workshop **Data Problems for Recursive Self-Improvement (Data-RSI)**."
 
 [[news]]
